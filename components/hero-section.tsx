@@ -51,7 +51,6 @@ export function HeroSection() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* ================= LEFT SIDE ================= */}
           <div className="text-center lg:text-left">
             <motion.h1
               className="text-5xl sm:text-6xl md:text-7xl font-extrabold leading-tight tracking-tight"
