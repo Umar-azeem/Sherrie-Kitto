@@ -1,0 +1,67 @@
+{
+  "interval": 4000,
+  "frameImages": [
+    
+    {
+      "id": 2,
+      "src": "/img/sk2.jpeg",
+      "alt": "Family in front of new home",
+      "badge": "Low Rates"
+    },
+    {
+      "id": 3,
+      "src": "/img/sk3.jpeg",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    },
+    {
+      "id": 4,
+      "src": "/img/sk3.jpg",
+      "alt": "Family in front of new home",
+      "badge": "Low Rates"
+    },
+    {
+      "id": 5,
+      "src": "/img/sk4.jpg",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    },{
+      "id": 6,
+      "src": "/img/sk5.jpg",
+      "alt": "Family in front of new home",
+      "badge": "Low Rates"
+    },
+    {
+      "id": 7,
+      "src": "/img/sk5.png",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    },{
+      "id": 8,
+      "src": "/img/sk6.jpg",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    },{
+      "id": 9,
+      "src": "/img/sk8.jpeg",
+      "alt": "Family in front of new home",
+      "badge": "Low Rates"
+    },
+    {
+      "id": 10,
+      "src": "/img/sk9.jpg",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    },{
+      "id": 11,
+      "src": "/img/sk10.jpg",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    },{
+      "id": 12,
+      "src": "/img/sk10.jpg",
+      "alt": "Couple receiving house keys",
+      "badge": "Easy Process"
+    }
+  ]
+}

@@ -13,10 +13,10 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    label: "Buy a Home",
-    href: "/buy-a-home",
+    label: "Home",
+    href: "/",
   },
-  { label: "Refinance", href: "/buy-a-home" },
+   { label: "Buy a Home", href: "/buy-a-home" },
   { label: "Mortgage Calculators", href: "/mortgage-Calculators" },
   {
     label: "Learning Center",
@@ -24,7 +24,6 @@ const navItems: NavItem[] = [
       { label: "Loan Programs", href: "/learning-center/loan-programs" },
       { label: "Loan Process", href: "/learning-center/loan-process" },
       { label: "Mortgage Basics", href: "/learning-center/mortgage-basics" },
-      { label: "Online", href: "/learning-center/online" },
       { label: "FAQ", href: "/learning-center/faq" },
       { label: "Blog", href: "/learning-center/blog" },
     ],
@@ -50,14 +49,14 @@ export function Navbar() {
       {/* Desktop Navbar */}
       <nav className="hidden md:block bg-white border-b border-neutral-200 p-3">
         <div className="container-custom py-0">
-          <div className="flex items-center  justify-center gap-20 h-16 ">
+          <div className="flex items-center  justify-center gap-10 h-16 ">
             <Link href="/" className="flex items-center gap-2 flex-shrink-0 ">
               <Image
                 width={100}
                 height={100}
                 src="/img/logo.png"
                 alt="logo"
-                className="md:w-40 md:h-40 w-full"
+                className="md:w-40 md:h-24 w-full"
               />
             </Link>
 
@@ -128,7 +127,7 @@ export function Navbar() {
                 height={100}
                 src="/img/logo.png"
                 alt="logo"
-                className="w-20 h-20"
+                className="w-40 h-20"
               />
             </Link>
 

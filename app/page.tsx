@@ -1,8 +1,4 @@
-
 import { HeroSection } from '@/components/hero-section'
-import { FeaturesSection } from '@/components/features-section'
-import { FAQSection } from '@/components/faq-section'
-import { CTASection } from '@/components/cta-section'
 import {
   Home,
   TrendingDown,
@@ -14,12 +10,9 @@ import {
 import StatsSection from '@/components/stats-section'
 import Info from '@/components/info'
 import DashboardSection from '@/components/DashboardSection'
-import MortgageCalculator from '@/components/MortgageCalculator'
-import AmortizationSchedule from '@/components/AmortizationSchedule'
 import MortgageDashboard from '@/components/ghrap'
 import { FooterSection } from '@/components/FooterSection'
-import Loan from '@/components/loan'
-
+import ImageClosure from '@/components/imagesection'
 export default function HomePage() {
   const features = [
     {
@@ -103,13 +96,13 @@ export default function HomePage() {
   return (
     <>
       <main>
-        <HeroSection
-        />
+        <HeroSection  />
         <StatsSection />
-        <Info/>
-        <DashboardSection/>
-        <MortgageDashboard/>
-        <FooterSection />
+        <Info         />
+        <DashboardSection  />
+        <MortgageDashboard />
+        <ImageClosure />
+        <FooterSection  />
       </main>
     </>
   )

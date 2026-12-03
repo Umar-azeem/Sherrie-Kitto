@@ -2,8 +2,15 @@ import Link from "next/link";
 
 function Social() {
   return (
-    <>
-      <Link href="/">
+    <div className="flex items-center gap-4">
+      {/* Facebook */}
+      <Link
+        href="https://www.facebook.com/SherrieKittoCMGHomeLoans"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        className="text-white hover:text-[#1D87A1] transition-colors"
+      >
         <span className="[&>svg]:h-5 [&>svg]:w-5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -14,7 +21,15 @@ function Social() {
           </svg>
         </span>
       </Link>
-      <Link href="/">
+
+      {/* Instagram */}
+      <Link
+        href="https://www.instagram.com/sherrie_kitto_home_loans/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        className="text-white hover:text-[#1D87A1] transition-colors"
+      >
         <span className="[&>svg]:h-5 [&>svg]:w-5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -25,7 +40,15 @@ function Social() {
           </svg>
         </span>
       </Link>
-      <Link href="/">
+
+      {/* Google Business Profile */}
+      <Link
+        href="https://share.google/26uRtyCzTktODzZih"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Google Business Profile"
+        className="text-white hover:text-[#1D87A1] transition-colors"
+      >
         <span className="[&>svg]:h-5 [&>svg]:w-5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -36,7 +59,15 @@ function Social() {
           </svg>
         </span>
       </Link>
-      <Link href="/">
+
+      {/* LinkedIn */}
+      <Link
+        href="https://www.linkedin.com/in/sherrie-kitto-41a8b420/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+        className="text-white hover:text-[#1D87A1] transition-colors"
+      >
         <span className="[&>svg]:h-5 [&>svg]:w-5">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -47,7 +78,7 @@ function Social() {
           </svg>
         </span>
       </Link>
-    </>
+    </div>
   );
 }
 

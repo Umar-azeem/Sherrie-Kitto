@@ -2,14 +2,7 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Send,
-  CheckCircle,
-  AlertCircle,
-} from "lucide-react";
+import { MapPin, Phone, Mail, Send, CheckCircle } from "lucide-react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -23,7 +16,7 @@ export default function ContactPage() {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -31,12 +24,29 @@ export default function ContactPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 1500);
+
+    // Build the mailto link with the form data sent to skitto@cmghomeloans.com
+    const to = "skitto@cmghomeloans.com";
+    const subject = encodeURIComponent(
+      `New Contact Form Submission from ${formData.firstName} ${formData.lastName}`,
+    );
+    const body = encodeURIComponent(
+      `You have received a new message from your website contact form.\n\n` +
+        `Name: ${formData.firstName} ${formData.lastName}\n` +
+        `Email: ${formData.email}\n` +
+        `Phone: ${formData.phone}\n\n` +
+        `Comments:\n${formData.comments}\n`,
+    );
+
+    const mailtoLink = `mailto:${to}?subject=${subject}&body=${body}`;
+
+    // Open the user's email client with everything pre-filled
+    window.location.href = mailtoLink;
+
+    // Show the success/confirmation state
+    setLoading(false);
+    setSubmitted(true);
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -58,30 +68,45 @@ export default function ContactPage() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="md:col-span-4 bg-[#1D81A8] p-6 sm:p-8 md:p-10 text-white flex flex-col justify-center"
             >
-              <h2 className="text-2xl sm:text-3xl font-bold mb-6">Contact Us</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-6">
+                Contact Us
+              </h2>
 
               <div className="space-y-5">
                 <div className="flex items-start gap-3">
-                  <MapPin size={20} className="mt-1 flex-shrink-0 text-white/70" />
+                  <MapPin
+                    size={20}
+                    className="mt-1 flex-shrink-0 text-white/70"
+                  />
                   <div>
                     <p className="text-sm leading-relaxed text-white/90">
-                      1240 N. Lakeview #280
+                      219 North 19th Avenue
                       <br />
-                      Anaheim, CA 92807
+                      Office 12
+                      <br />
+                      Bozeman, MT 59718
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <Phone size={20} className="flex-shrink-0 text-white/70" />
-                  <p className="text-sm text-white/90">Phone: (888) 377-1265</p>
+                  <a
+                    href="tel:+14065393501"
+                    className="text-sm text-white/90 hover:text-white transition-colors"
+                  >
+                    (406) 539-3501
+                  </a>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <Mail size={20} className="flex-shrink-0 text-white/70" />
-                  <p className="text-sm text-white/90 break-all">
-                    demo+lhp3@lenderhomepage.com
-                  </p>
+                  <a
+                    href="mailto:skitto@cmghomeloans.com"
+                    className="text-sm text-white/90 break-all hover:text-white transition-colors"
+                  >
+                    skitto@cmghomeloans.com
+                  </a>
                 </div>
               </div>
 
@@ -109,7 +134,7 @@ export default function ContactPage() {
                       value={formData.firstName}
                       onChange={handleChange}
                       placeholder="John"
-                      className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                      className="w-full p-3 rounded-xl text-[#1D87A1] border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                       required
                     />
                   </div>
@@ -123,7 +148,7 @@ export default function ContactPage() {
                       value={formData.lastName}
                       onChange={handleChange}
                       placeholder="Doe"
-                      className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                      className="w-full p-3 rounded-xl text-[#1D87A1] border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                       required
                     />
                   </div>
@@ -139,7 +164,7 @@ export default function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                    className="w-full p-3 rounded-xl border text-[#1D87A1] border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                     required
                   />
                 </div>
@@ -154,7 +179,7 @@ export default function ContactPage() {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="(555) 123-4567"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                    className="w-full p-3 rounded-xl border text-[#1D87A1] border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                     required
                   />
                 </div>
@@ -169,7 +194,7 @@ export default function ContactPage() {
                     onChange={handleChange}
                     rows={3}
                     placeholder="Your message..."
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition resize-none"
+                    className="w-full p-3 rounded-xl text-[#1D87A1] border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition resize-none"
                     required
                   />
                 </div>
@@ -178,8 +203,8 @@ export default function ContactPage() {
                 <div className="text-xs text-gray-400 leading-relaxed border-t border-gray-100 pt-4 mt-2">
                   By providing your phone number and/or email and clicking
                   "Submit" you agree to our terms of Service and Privacy Policy
-                  and consent to receive marketing communications from LHP Demo
-                  Company via text, call, or email, including automated messages.
+                  and consent to receive marketing communications from CMG Home
+                  Loans via text, call, or email, including automated messages.
                   To opt out, reply 'STOP' to any text. Message and data rates
                   may apply.
                 </div>
@@ -213,7 +238,8 @@ export default function ContactPage() {
                     className="p-3 bg-green-100 text-green-700 rounded-xl flex items-center gap-2 text-sm"
                   >
                     <CheckCircle size={18} />
-                    Thank you! Your message has been sent successfully.
+                    Your email client has been opened — please hit send to
+                    deliver your message to skitto@cmghomeloans.com.
                   </motion.div>
                 )}
               </form>

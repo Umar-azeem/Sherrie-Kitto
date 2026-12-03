@@ -1,42 +1,111 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   User,
   MapPin,
   Mail,
-  Image,
   Star,
-  Upload,
   CheckCircle,
+  AlertCircle,
+  MessageSquare,
 } from "lucide-react";
 import { HeroSection } from "@/components/hero-section";
 
+type Review = {
+  _id: string;
+  name: string;
+  cityState: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+};
+
 export default function Page() {
+  // Form state
   const [name, setName] = useState("");
   const [cityState, setCityState] = useState("");
   const [email, setEmail] = useState("");
-  const [photo, setPhoto] = useState<File | null>(null);
+  const [comment, setComment] = useState("");
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
+  // UI state
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Reviews list state
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [loadingReviews, setLoadingReviews] = useState(true);
+
+  const fetchReviews = async () => {
+    try {
+      const res = await fetch("/api/reviews", { cache: "no-store" });
+      const data = await res.json();
+      if (data.reviews) setReviews(data.reviews);
+    } catch (err) {
+      console.error("Failed to load reviews:", err);
+    } finally {
+      setLoadingReviews(false);
+    }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setPhoto(e.target.files[0]);
+  useEffect(() => {
+    fetchReviews();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (rating < 1) {
+      setError("Please select a star rating.");
+      return;
+    }
+    if (!comment.trim()) {
+      setError("Please write a short comment or review.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, cityState, email, rating, comment }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data?.error || "Failed to submit review");
+      }
+
+      // Reset form
+      setSubmitted(true);
+      setName("");
+      setCityState("");
+      setEmail("");
+      setComment("");
+      setRating(0);
+      setHoverRating(0);
+
+      await fetchReviews();
+
+      setTimeout(() => setSubmitted(false), 4000);
+    } catch (err: any) {
+      setError(err.message || "Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
     <div>
       <HeroSection />
+
       <section className="w-full bg-gradient-to-r from-[#1D87A1] via-[#30ACBF] to-[#2D89A1] py-12 md:py-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -57,7 +126,6 @@ export default function Page() {
                 </p>
               </div>
 
-              {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Name */}
                 <div className="space-y-1">
@@ -69,7 +137,7 @@ export default function Page() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                    className="w-full p-3 text-[#1D87A1] rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                     required
                   />
                 </div>
@@ -84,7 +152,7 @@ export default function Page() {
                     value={cityState}
                     onChange={(e) => setCityState(e.target.value)}
                     placeholder="New York, NY"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                    className="w-full p-3 text-[#1D87A1] rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                     required
                   />
                 </div>
@@ -92,40 +160,36 @@ export default function Page() {
                 {/* Email */}
                 <div className="space-y-1">
                   <label className="flex items-center gap-2 text-sm font-medium text-[#1D87A1]">
-                    <Mail size={16} /> Your Email (for verification only, will not be displayed on site)
+                    <Mail size={16} /> Your Email (for verification only, will
+                    not be displayed on site)
                   </label>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
-                    className="w-full p-3 rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
+                    className="w-full p-3 text-[#1D87A1] rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition"
                     required
                   />
                 </div>
 
-                {/* Photo Upload */}
+                {/* Comment / Review */}
                 <div className="space-y-1">
                   <label className="flex items-center gap-2 text-sm font-medium text-[#1D87A1]">
-                    <Image size={16} /> Upload your photo. Personalize it. (optional)
+                    <MessageSquare size={16} /> Your Comment / Review
                   </label>
-                  <div className="flex items-center gap-3">
-                    <label className="cursor-pointer px-4 py-2 bg-[#1D87A1]/10 border border-[#1D87A1]/30 rounded-xl text-[#1D87A1] text-sm font-medium hover:bg-[#1D87A1]/20 transition flex items-center gap-2">
-                      <Upload size={16} />
-                      Browse
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleFileChange}
-                        className="hidden"
-                      />
-                    </label>
-                    {photo && (
-                      <span className="text-sm text-gray-500 truncate max-w-[150px]">
-                        {photo.name}
-                      </span>
-                    )}
-                  </div>
+                  <textarea
+                    value={comment}
+                    onChange={(e) => setComment(e.target.value)}
+                    placeholder="Tell us about your experience working with us..."
+                    rows={4}
+                    maxLength={1000}
+                    className="w-full p-3 text-[#1D87A1] rounded-xl border border-gray-200 focus:border-[#1D87A1] focus:ring-2 focus:ring-[#1D87A1]/20 outline-none transition resize-y"
+                    required
+                  />
+                  <p className="text-xs text-gray-400 text-right">
+                    {comment.length} / 1000
+                  </p>
                 </div>
 
                 {/* Star Rating */}
@@ -164,19 +228,24 @@ export default function Page() {
                   By providing your phone number and/or email and clicking
                   "Submit" you agree to our terms of Service and Privacy Policy
                   and consent to receive marketing communications from LHP Demo
-                  Company via text, call, or email, including automated messages.
-                  To opt out, reply 'SIGN UP' to any text. Message and data rates
-                  may apply.
+                  Company via text, call, or email, including automated
+                  messages. To opt out, reply 'SIGN UP' to any text. Message
+                  and data rates may apply.
                 </div>
 
                 {/* Submit Button */}
                 <motion.button
                   type="submit"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-3 bg-[#1D87A1] text-white rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                  disabled={submitting}
+                  whileHover={{ scale: submitting ? 1 : 1.02 }}
+                  whileTap={{ scale: submitting ? 1 : 0.98 }}
+                  className={`w-full py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 ${
+                    submitting
+                      ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                      : "bg-[#1D87A1] text-white hover:shadow-xl"
+                  }`}
                 >
-                  Submit
+                  {submitting ? "Submitting..." : "Submit"}
                 </motion.button>
               </form>
 
@@ -191,8 +260,22 @@ export default function Page() {
                   Thank you! Your review has been submitted.
                 </motion.div>
               )}
+
+              {/* Error Message */}
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-4 p-3 bg-red-100 text-red-700 rounded-xl flex items-center gap-2 text-sm"
+                >
+                  <AlertCircle size={18} />
+                  {error}
+                </motion.div>
+              )}
             </div>
           </motion.div>
+
+        
         </div>
       </section>
     </div>

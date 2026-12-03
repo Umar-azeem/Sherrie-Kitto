@@ -144,40 +144,160 @@ export function FooterSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-5xl mx-auto">
           {/* Top Section: Disclaimer + Link */}
-          <div className="flex flex-col items-start justify-start  gap-4 mb-12 pb-12 border-b border-[#1D87A1]/10">
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[#1D87A1]/70 flex flex-row text-xs sm:text-sm leading-relaxed max-w-xl text-center sm:text-left"
+          
+
+          <div>
+            {/* Header */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="flex items-center gap-3 mb-4"
             >
-              * Results are hypothetical and may not be accurate. This is not a
-              commitment to lend nor a preapproval. Consult a financial
-              professional for full details.
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={isInView ? { scale: 1 } : {}}
+                transition={{
+                  duration: 0.5,
+                  delay: 0.4,
+                  type: "spring",
+                  stiffness: 200,
+                }}
+                className="p-2 rounded-xl bg-[#1D87A1]/10 backdrop-blur-sm border border-[#1D87A1]/10"
+              >
+                <Sparkles size={20} className="text-[#1D87A1]" />
+              </motion.div>
+              <motion.h3
+                initial={{ opacity: 0, x: -10 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                className="text-xl md:text-xl font-bold text-[#1D87A1] uppercase"
+              >
+                How It Works
+              </motion.h3>
+            </motion.div>
+
+            {/* Main Paragraph */}
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="text-[#1D87A1]/80 text-sm sm:text-base leading-relaxed max-w-5xl"
+            >
+              Right now, one of the biggest hurdles for most buyers is interest
+              rates. With CMG Home Loans' exclusive List & Lock™ advantage, you
+              can ensure buyers get a discounted market rate on their mortgage,
+              AND you can advertise lower market rates in your listing and your
+              open houses. It's a win/win for sellers and buyers. It helps you
+              attract more interest, sell faster, and in most cases save more
+              money than a price reduction. And it helps buyers gain the peace
+              of mind of a lower interest rate and more affordable access to the
+              American Dream.
             </motion.p>
 
+            {/* Steps Graphic Container */}
             <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="mt-12 mb-8 relative"
             >
-              <Link
-                href="#"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1D87A1] backdrop-blur-sm hover:bg-[#1D87A1]/20 border border-[#1D87A1]/20 rounded-xl text-sm font-medium text-white hover:text-[#1D87A1] transition-all duration-300 group"
-              >
-                See All Mortgage Calculators
-                <ArrowRight
-                  size={16}
-                  className="group-hover:translate-x-1 transition-transform"
-                />
-              </Link>
-            </motion.div>
-          </div>
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-4 items-start relative z-10">
+                {/* Step 1 */}
+                <div className="flex flex-col items-center text-center relative">
+                  <div className="w-16 h-16 rounded-full border-[3px] border-[#84B740] flex items-center justify-center bg-white mb-6 z-10">
+                    <span className="text-2xl font-bold text-[#1D87A1]">1</span>
+                  </div>
+                  <p className="text-[#1D87A1] text-sm md:text-base leading-relaxed px-2 font-medium">
+                    Determine the seller concessions you wish to contribute
+                    toward a lower rate
+                  </p>
+                </div>
 
-          {/* Welcome Section */}
-          <div>
+                {/* Step 2 */}
+                <div className="flex flex-col items-center text-center relative">
+                  <div className="w-16 h-16 rounded-full border-[3px] border-[#84B740] flex items-center justify-center bg-white mb-6 z-10">
+                    <span className="text-2xl font-bold text-[#1D87A1]">2</span>
+                  </div>
+                  <p className="text-[#1D87A1] text-sm md:text-base leading-relaxed px-2 font-medium">
+                    Secure a discounted rate (this will be transferred to the
+                    buyer)
+                  </p>
+                </div>
+
+                {/* Step 3 */}
+                <div className="flex flex-col items-center text-center relative">
+                  <div className="w-16 h-16 rounded-full border-[3px] border-[#84B740] flex items-center justify-center bg-white mb-6 z-10">
+                    <span className="text-2xl font-bold text-[#1D87A1]">3</span>
+                  </div>
+                  <p className="text-[#1D87A1] text-sm md:text-base leading-relaxed px-2 font-medium">
+                    Market your house with a below-average rate, attract more
+                    buyers, and sell faster!
+                  </p>
+                </div>
+
+                {/* Step 4 (Optional) */}
+                <div className="flex flex-col items-center text-center relative">
+                  <div className="w-16 h-16 flex items-center justify-center mb-6 z-10 relative">
+                    {/* Custom $ Save Graphic */}
+                    <svg
+                      viewBox="0 0 100 50"
+                      className="w-24 h-auto overflow-visible"
+                    >
+                      <path
+                        d="M 10 40 Q 30 10 50 30 T 90 20"
+                        fill="none"
+                        stroke="#1D87A1"
+                        strokeWidth="2"
+                        strokeDasharray="4 4"
+                      />
+                      <text
+                        x="20"
+                        y="35"
+                        fontFamily="cursive, sans-serif"
+                        fontSize="24"
+                        fontWeight="bold"
+                        fill="#1D87A1"
+                        fontStyle="italic"
+                      >
+                        $
+                      </text>
+                      <text
+                        x="38"
+                        y="32"
+                        fontFamily="cursive, sans-serif"
+                        fontSize="22"
+                        fontWeight="bold"
+                        fill="#1D87A1"
+                        fontStyle="italic"
+                      >
+                        Save
+                      </text>
+                    </svg>
+                  </div>
+                  <p className="text-[#1D87A1] text-sm md:text-base leading-relaxed px-2 font-medium">
+                    Save up to $5,000* in closing costs on your next purchase
+                    loan!
+                  </p>
+                </div>
+              </div>
+
+              {/* Connecting Lines (Desktop Only) */}
+              <div className="hidden md:block absolute top-[32px] left-[12%] right-[12%] h-[1px] z-0">
+                {/* Solid Lines */}
+                <div className="absolute top-0 left-0 w-[66%] h-full bg-gray-300"></div>
+                {/* Dashed Line for Optional */}
+                <div className="absolute top-0 right-0 w-[34%] h-full border-t-2 border-dashed border-gray-300"></div>
+
+                {/* "OPTIONAL" Text */}
+                <div className="absolute top-[-10px] right-[15%] bg-white px-2 text-xs font-bold tracking-widest text-gray-400">
+                  OPTIONAL
+                </div>
+              </div>
+            </motion.div>
+            
+          </div>
+          <div className="flex  flex-col items-start justify-start  gap-4 my-12 py-12 border-b border-[#1D87A1]/10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -203,52 +323,39 @@ export function FooterSection() {
                 transition={{ duration: 0.5, delay: 0.4 }}
                 className="text-xl md:text-xl font-bold text-[#1D87A1]"
               >
-                Welcome to our website
+                TESTIMONIALS
               </motion.h3>
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-[#1D87A1]/80 text-sm sm:text-base leading-relaxed max-w-3xl"
+              initial={{ opacity: 0, x: -20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="text-[#1D87A1]/70 flex flex-row text-xs sm:text-sm leading-relaxed max-w-xl text-center sm:text-left"
             >
-              We know that each customer has specific needs, so we strive to
-              meet those specific needs with a wide array of products,
-              investment tools, mortgages and best of all quality service and
-              individual attention.
+              ★★★★★ Harold C. Sherry was great throughout the whole process I've
+              done several loans over the years with her and she always is
+              looking out for my best interest to get me the best rate and fees
+              for financing or refinancing. She's the only one that I call now.
             </motion.p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="text-[#1D87A1]/80 text-sm sm:text-base leading-relaxed max-w-3xl mt-4"
-            >
-              Today's technology is providing a more productive environment to
-              work in. For example, through our website you can submit a
-              complete on-line, secure loan application or pre-qualify for a
-              home loan. You may also evaluate your different financing options
-              by using our interactive calculators and going over various
-              mortgage scenarios.
-            </motion.p>
-
-            {/* Animated divider with shine – brand color */}
             <motion.div
-              initial={{ scaleX: 0, originX: 0 }}
-              animate={isInView ? { scaleX: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.7 }}
-              className="w-32 h-0.5 bg-gradient-to-r from-[#1D87A1]/60 via-[#1D87A1]/20 to-transparent mt-6 rounded-full"
-            />
-
-            {/* Bottom action */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.8 }}
-              className="mt-6 flex flex-wrap items-center gap-4"
+              initial={{ opacity: 0, x: 20 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
-              
+              <Link
+                href="/about/testimonials"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1D87A1] backdrop-blur-sm hover:bg-[#1D87A1]/20 border border-[#1D87A1]/20 rounded-xl text-sm font-medium text-white hover:text-[#1D87A1] transition-all duration-300 group"
+              >
+                See All TESTIMONIALS
+                <ArrowRight
+                  size={16}
+                  className="group-hover:translate-x-1 transition-transform"
+                />
+              </Link>
             </motion.div>
           </div>
         </div>

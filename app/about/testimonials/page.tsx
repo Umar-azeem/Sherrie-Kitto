@@ -1,9 +1,11 @@
 import TestimonialsPage from '@/components/TestimonialsPage'
 import React from 'react'
+import Testimonials from './Testimonials'
 
 function page() {
   return (
-    <div><TestimonialsPage/></div>
+    <div><TestimonialsPage/>
+    <Testimonials/></div>
   )
 }
 

@@ -1525,7 +1525,7 @@ export default function Info() {
                 scale: 1.03,
                 transition: { type: "spring", stiffness: 300 },
               }}
-              className="group relative flex flex-col items-center text-center p-8 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-300"
+              className="group relative  flex flex-col items-center text-center p-8 rounded-2xl bg-white/10 backdrop-blur-sm border-2 border-[#1D87A1] shadow-xl hover:shadow-2xl transition-all duration-300"
             >
               {/* Floating Animation on Icon */}
               <motion.div
@@ -1536,7 +1536,7 @@ export default function Info() {
                   ease: "easeInOut",
                   delay: index * 0.2,
                 }}
-                className="mb-6"
+                className="mb-6 "
               >
                 {service.svg}
               </motion.div>
@@ -1544,7 +1544,7 @@ export default function Info() {
               <h3 className="text-2xl font-bold  mb-2 text-[#1D87A1] ">
                 {service.title}
               </h3>
-              <p className="text-white/80 text-sm text-[#1D87A1]  leading-relaxed">
+              <p className="text-sm text-[#1D87A1]  leading-relaxed">
                 {service.description}
               </p>
 
